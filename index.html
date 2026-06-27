@@ -1,0 +1,3097 @@
+<!-- <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Memory Trainer Pro</title>
+  <style>
+    :root{
+      --bg:#f6f8fc;
+      --card:#ffffff;
+      --card2:#fbfdff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --soft:#eef2f7;
+      --accent:#111827;
+      --green:#16a34a;
+      --greenBg:#ecfdf3;
+      --red:#ef4444;
+      --redBg:#fff1f2;
+      --blue:#2563eb;
+      --purple:#7c3aed;
+      --ghost:#cbd5e1;
+      --shadow:0 18px 50px rgba(15,23,42,.08);
+      --radius:22px;
+      --mono:"JetBrains Mono","Fira Code",Consolas,monospace;
+      --sans:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      padding:0;
+      min-height:100%;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.06), transparent 25%),
+        radial-gradient(circle at top right, rgba(124,58,237,.05), transparent 25%),
+        linear-gradient(180deg,#f8fafc 0%,#f4f7fb 100%);
+      color:var(--text);
+      font-family:var(--sans);
+    }
+
+    .app{
+      max-width:1500px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo{
+      width:60px;
+      height:60px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      font-size:28px;
+      background:linear-gradient(135deg,#ffffff,#eef4ff);
+      border:1px solid #e7ecf5;
+      box-shadow:var(--shadow);
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:26px;
+      letter-spacing:.2px;
+    }
+
+    .brand p{
+      margin:5px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .top-pills{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      background:rgba(255,255,255,.82);
+      border:1px solid #e6eaf2;
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:14px;
+      color:var(--muted);
+      box-shadow:0 10px 25px rgba(15,23,42,.04);
+    }
+
+    .pill strong{ color:var(--text); }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 1.45fr .82fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#fff,#fcfdff);
+      border:1px solid #e8edf6;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .card-header{
+      padding:18px 20px;
+      border-bottom:1px solid #eef2f7;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+    }
+
+    .card-title h2{
+      margin:0;
+      font-size:18px;
+    }
+
+    .card-title span{
+      display:block;
+      margin-top:4px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      border-radius:14px;
+      padding:11px 15px;
+      font-size:14px;
+      font-weight:800;
+      transition:.18s ease;
+      font-family:var(--sans);
+    }
+    button:hover{ transform:translateY(-1px); }
+
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    .btn-secondary{
+      background:#f5f7fb;
+      color:var(--text);
+      border:1px solid #e6ebf3;
+    }
+
+    .btn-danger{
+      background:#fff1f2;
+      color:#b91c1c;
+      border:1px solid #fecdd3;
+    }
+
+    .btn-success{
+      background:#ecfdf3;
+      color:#166534;
+      border:1px solid #bbf7d0;
+    }
+
+    .editor-wrap{
+      padding:18px;
+    }
+
+    .toolbar{
+      display:grid;
+      grid-template-columns: 1fr 170px 180px;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .input, .select{
+      width:100%;
+      background:#fff;
+      color:var(--text);
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      padding:13px 14px;
+      font-size:14px;
+      outline:none;
+      font-family:var(--sans);
+    }
+
+    .input:focus, .select:focus{
+      border-color:#c8d4ea;
+      box-shadow:0 0 0 4px rgba(37,99,235,.08);
+    }
+
+    .mode-strip{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .tag{
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      border:1px solid #e8edf5;
+      background:#f9fbff;
+      color:#475569;
+    }
+
+    .tag.active{
+      background:#111827;
+      color:#fff;
+      border-color:#111827;
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .metric{
+      background:linear-gradient(180deg,#ffffff,#f8fbff);
+      border:1px solid #e8edf5;
+      border-radius:18px;
+      padding:14px;
+      min-height:90px;
+    }
+
+    .metric .icon{
+      font-size:20px;
+      margin-bottom:8px;
+      display:block;
+    }
+
+    .metric .label{
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+
+    .metric .value{
+      font-size:24px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+
+    .metric small{
+      display:block;
+      margin-top:6px;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .editor-shell{
+      position:relative;
+      border:1px solid #e6ebf3;
+      border-radius:22px;
+      overflow:hidden;
+      background:#fff;
+      min-height:560px;
+    }
+
+    .editor-layer{
+      position:relative;
+      min-height:560px;
+    }
+
+    /* 1) Highlight layer */
+    .render-pre{
+      position:absolute;
+      inset:0;
+      margin:0;
+      padding:18px;
+      min-height:560px;
+      font-size:15px;
+      line-height:1.72;
+      font-family:var(--mono);
+      white-space:pre-wrap;
+      word-break:break-word;
+      tab-size:2;
+      overflow:auto;
+      z-index:1;
+      color:var(--text);
+      pointer-events:none;
+    }
+
+    /* 2) Real textarea */
+    .editor{
+      position:relative;
+      z-index:2;
+      width:100%;
+      min-height:560px;
+      margin:0;
+      padding:18px;
+      font-size:15px;
+      line-height:1.72;
+      font-family:var(--mono);
+      white-space:pre-wrap;
+      word-break:break-word;
+      tab-size:2;
+      resize:vertical;
+      background:transparent;
+      color:transparent;
+      caret-color:#111827;
+      border:none;
+      outline:none;
+      overflow:auto;
+    }
+
+    .char-correct{
+      background:rgba(22,163,74,.12);
+      color:#166534;
+      border-radius:4px;
+    }
+
+    .char-wrong{
+      background:rgba(239,68,68,.14);
+      color:#dc2626;
+      border-radius:4px;
+    }
+
+    .char-extra{
+      background:rgba(239,68,68,.18);
+      color:#b91c1c;
+      border-radius:4px;
+    }
+
+    .ghost-tail{
+      color:var(--ghost);
+    }
+
+    .plain-typed{
+      color:var(--text);
+    }
+
+    .hint{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.8;
+      background:#f9fbff;
+      border:1px solid #e8edf5;
+      padding:14px;
+      border-radius:16px;
+    }
+
+    .hint kbd{
+      background:#fff;
+      border:1px solid #dce3ef;
+      border-bottom-width:2px;
+      border-radius:8px;
+      padding:3px 7px;
+      font-size:12px;
+      color:#111827;
+      font-family:inherit;
+      font-weight:700;
+    }
+
+    .progress-wrap{
+      margin-top:14px;
+      background:#f9fbff;
+      border:1px solid #e8edf5;
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .progress-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .progress-bar{
+      height:12px;
+      background:#eef2f7;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress-fill{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#111827,#374151);
+      border-radius:999px;
+      transition:width .18s ease;
+    }
+
+    .progress-meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .status-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:#fff;
+      border:1px solid #e6ebf3;
+      border-radius:999px;
+      padding:8px 10px;
+    }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .snippet-list{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      max-height:520px;
+      overflow:auto;
+    }
+
+    .snippet{
+      background:#ffffff;
+      border:1px solid #e8edf5;
+      border-radius:18px;
+      padding:14px;
+      transition:.18s ease;
+      box-shadow:0 6px 18px rgba(15,23,42,.03);
+    }
+
+    .snippet:hover{
+      transform:translateY(-1px);
+      box-shadow:0 12px 24px rgba(15,23,42,.06);
+    }
+
+    .snippet-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+    }
+
+    .snippet h3{
+      margin:0;
+      font-size:15px;
+      line-height:1.35;
+    }
+
+    .snippet-meta{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:6px;
+      line-height:1.6;
+    }
+
+    .snippet-preview{
+      margin-top:10px;
+      background:#f8fbff;
+      border:1px solid #e8edf5;
+      border-radius:14px;
+      padding:10px 12px;
+      font-family:var(--mono);
+      font-size:12px;
+      color:#334155;
+      white-space:pre-wrap;
+      max-height:95px;
+      overflow:auto;
+      line-height:1.55;
+    }
+
+    .snippet-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .small-btn{
+      padding:8px 11px;
+      font-size:12px;
+      border-radius:10px;
+    }
+
+    .empty{
+      padding:24px 16px;
+      text-align:center;
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    .badge{
+      background:#f8fafc;
+      border:1px solid #e8edf5;
+      color:#475569;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+    }
+
+    .train-box{
+      padding:18px;
+    }
+
+    .train-code{
+      background:#f8fbff;
+      border:1px solid #e8edf5;
+      border-radius:18px;
+      padding:16px;
+      min-height:180px;
+      white-space:pre-wrap;
+      font-family:var(--mono);
+      line-height:1.7;
+      color:#334155;
+      margin-bottom:14px;
+      overflow:auto;
+    }
+
+    .footer-note{
+      padding:0 18px 18px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.8;
+    }
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px;
+      padding:18px;
+      padding-top:0;
+    }
+
+    .mini-card{
+      background:#f9fbff;
+      border:1px solid #e8edf5;
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .mini-card .t{
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .mini-card .v{
+      font-size:22px;
+      font-weight:900;
+    }
+
+    @media (max-width: 1250px){
+      .layout{ grid-template-columns:1fr; }
+    }
+
+    @media (max-width: 1100px){
+      .stats-grid{ grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 900px){
+      .toolbar{ grid-template-columns:1fr; }
+      .editor-shell,.editor-layer,.render-pre,.editor{ min-height:430px; }
+      .stats-grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 650px){
+      .app{ padding:14px; }
+      .card-header{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .actions{ width:100%; }
+      .actions button{ flex:1; }
+      .stats-grid{ grid-template-columns:1fr; }
+      .mini-grid{ grid-template-columns:1fr; }
+    }
+
+    ::-webkit-scrollbar{ width:10px; height:10px; }
+    ::-webkit-scrollbar-thumb{
+      background:#dbe3ef;
+      border-radius:999px;
+    }
+    ::-webkit-scrollbar-track{ background:transparent; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">🤍⌨️</div>
+        <div>
+          <h1>Code Memory Trainer Pro</h1>
+          <p>Snippet saqlash, ghost continuation, xato highlight va typing practice ✨</p>
+        </div>
+      </div>
+
+      <div class="top-pills">
+        <div class="pill">📚 Snippetlar: <strong id="snippetCount">0</strong></div>
+        <div class="pill">👻 Ghost: <strong id="ghostInfo">yo‘q</strong></div>
+        <div class="pill">🎯 Holat: <strong id="practiceStateTop">tayyor</strong></div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <h2>Yozish maydoni</h2>
+            <span>Snippet saqla → keyin qayta yoz → xato joy qizil bo‘lsin → ghost faqat 3+ xatoda chiqsin.</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="saveBtn">💾 Saqlash</button>
+            <button class="btn-secondary" id="newBtn">🧹 Yangi</button>
+            <button class="btn-secondary" id="trainBtn">🎲 Random mashq</button>
+            <button class="btn-success" id="startPracticeBtn">🚀 Practice boshlash</button>
+          </div>
+        </div>
+
+        <div class="editor-wrap">
+          <div class="toolbar">
+            <input class="input" id="titleInput" placeholder="Snippet nomi..." />
+            <select class="select" id="languageSelect">
+              <option value="javascript">JavaScript</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="python">Python</option>
+              <option value="other">Other</option>
+            </select>
+            <select class="select" id="practiceTargetSelect">
+              <option value="">Practice snippet tanlang</option>
+            </select>
+          </div>
+
+          <div class="mode-strip">
+            <div class="tag active" id="modeGhostTag">👻 Ghost mode</div>
+            <div class="tag" id="modePracticeTag">⚡ Practice mode</div>
+            <div class="tag">🔴 Xato highlight</div>
+            <div class="tag">🎯 Accuracy</div>
+            <div class="tag">🔥 Speed</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="metric">
+              <span class="icon">⚡</span>
+              <div class="label">WPM</div>
+              <div class="value" id="wpmValue">0</div>
+              <small>so‘z / minut</small>
+            </div>
+            <div class="metric">
+              <span class="icon">⌨️</span>
+              <div class="label">CPM</div>
+              <div class="value" id="cpmValue">0</div>
+              <small>belgi / minut</small>
+            </div>
+            <div class="metric">
+              <span class="icon">🎯</span>
+              <div class="label">Accuracy</div>
+              <div class="value" id="accuracyValue">100%</div>
+              <small>to‘g‘ri yozish</small>
+            </div>
+            <div class="metric">
+              <span class="icon">❌</span>
+              <div class="label">Xatolar</div>
+              <div class="value" id="errorValue">0</div>
+              <small>xato bosilgan belgi</small>
+            </div>
+            <div class="metric">
+              <span class="icon">🏁</span>
+              <div class="label">Progress</div>
+              <div class="value" id="progressValue">0%</div>
+              <small>practice jarayoni</small>
+            </div>
+          </div>
+
+          <div class="editor-shell">
+            <div class="editor-layer">
+              <pre id="renderPre" class="render-pre"></pre>
+              <textarea id="codeEditor" class="editor" spellcheck="false" placeholder=""></textarea>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-top">
+              <div>📌 Holat: <strong id="ghostStatus">Snippetni yozishni boshlang</strong></div>
+              <div>⌨️ Shortcut: <strong>Tab</strong> = ghost continuation, <strong>Ctrl + S</strong> = saqlash</div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-meta">
+              <div class="status-pill">🧠 Practice: <strong id="practiceState">tayyor</strong></div>
+              <div class="status-pill">⏱️ Time: <strong id="timeValue">0s</strong></div>
+              <div class="status-pill">📝 Typed: <strong id="typedValue">0</strong></div>
+              <div class="status-pill">✅ Correct: <strong id="correctValue">0</strong></div>
+              <div class="status-pill">📍 Current target: <strong id="currentTargetName">yo‘q</strong></div>
+            </div>
+          </div>
+
+          <div class="hint">
+            <strong>Qoidalar:</strong><br>
+            • 1 ta xato qilsang ham o‘sha joy <b>qizil</b> bo‘ladi 🔴<br>
+            • Ghost text <b>1 yoki 2 ta xatoda chiqmaydi</b><br>
+            • Ghost continuation faqat <b>3 ta yoki undan ko‘p xatoda</b> chiqadi 👻<br>
+            • <kbd>Tab</kbd> bosib ghost continuationni qo‘shish mumkin
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <h2>Saqlangan snippetlar</h2>
+              <span>O‘zingizning kod kutubxonangiz 📚</span>
+            </div>
+            <div class="badge">localStorage</div>
+          </div>
+
+          <div class="snippet-list" id="snippetList">
+            <div class="empty">Hozircha snippet yo‘q. Kod yozib <b>Saqlash</b> tugmasini bosing ✨</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <h2>Mashq snippet</h2>
+              <span>Random snippet chiqarib beradi 🎲</span>
+            </div>
+          </div>
+
+          <div class="train-box">
+            <div class="train-code" id="trainCode">Hozircha snippet tanlanmagan.</div>
+            <div class="actions">
+              <button class="btn-secondary" id="randomTrainBtn">🎲 Random chiqarish</button>
+              <button class="btn-secondary" id="insertTrainBtn">📥 Editorga qo‘yish</button>
+              <button class="btn-success" id="practiceFromTrainBtn">🚀 Shu bilan practice</button>
+            </div>
+          </div>
+
+          <div class="footer-note">
+            Maslahat 💡: practice uchun snippet tanlab, keyin boshidan yozing — xato joylari qizil bo‘lib ko‘rinadi.
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card">
+              <div class="t">🔥 Eng yaxshi WPM</div>
+              <div class="v" id="bestWpmValue">0</div>
+            </div>
+            <div class="mini-card">
+              <div class="t">🎯 Eng yaxshi Accuracy</div>
+              <div class="v" id="bestAccuracyValue">100%</div>
+            </div>
+            <div class="mini-card">
+              <div class="t">🏆 Oxirgi natija</div>
+              <div class="v" id="lastResultValue">—</div>
+            </div>
+            <div class="mini-card">
+              <div class="t">🧩 Practice target</div>
+              <div class="v" id="practiceTargetMini">yo‘q</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "code_memory_trainer_pro_v3";
+    const STATS_KEY = "code_memory_trainer_pro_stats_v3";
+    const GHOST_ERROR_THRESHOLD = 3;
+
+    const titleInput = document.getElementById("titleInput");
+    const languageSelect = document.getElementById("languageSelect");
+    const practiceTargetSelect = document.getElementById("practiceTargetSelect");
+    const codeEditor = document.getElementById("codeEditor");
+    const renderPre = document.getElementById("renderPre");
+
+    const saveBtn = document.getElementById("saveBtn");
+    const newBtn = document.getElementById("newBtn");
+    const trainBtn = document.getElementById("trainBtn");
+    const randomTrainBtn = document.getElementById("randomTrainBtn");
+    const insertTrainBtn = document.getElementById("insertTrainBtn");
+    const startPracticeBtn = document.getElementById("startPracticeBtn");
+    const practiceFromTrainBtn = document.getElementById("practiceFromTrainBtn");
+
+    const snippetList = document.getElementById("snippetList");
+    const snippetCount = document.getElementById("snippetCount");
+    const trainCode = document.getElementById("trainCode");
+
+    const ghostStatus = document.getElementById("ghostStatus");
+    const ghostInfo = document.getElementById("ghostInfo");
+    const practiceState = document.getElementById("practiceState");
+    const practiceStateTop = document.getElementById("practiceStateTop");
+    const currentTargetName = document.getElementById("currentTargetName");
+    const practiceTargetMini = document.getElementById("practiceTargetMini");
+
+    const wpmValue = document.getElementById("wpmValue");
+    const cpmValue = document.getElementById("cpmValue");
+    const accuracyValue = document.getElementById("accuracyValue");
+    const errorValue = document.getElementById("errorValue");
+    const progressValue = document.getElementById("progressValue");
+    const timeValue = document.getElementById("timeValue");
+    const typedValue = document.getElementById("typedValue");
+    const correctValue = document.getElementById("correctValue");
+    const progressFill = document.getElementById("progressFill");
+
+    const bestWpmValue = document.getElementById("bestWpmValue");
+    const bestAccuracyValue = document.getElementById("bestAccuracyValue");
+    const lastResultValue = document.getElementById("lastResultValue");
+
+    const modeGhostTag = document.getElementById("modeGhostTag");
+    const modePracticeTag = document.getElementById("modePracticeTag");
+
+    let snippets = loadSnippets();
+    let appStats = loadAppStats();
+    let currentTrainSnippet = null;
+    let currentGhostMatch = null;
+
+    let practice = {
+      active: false,
+      snippetId: null,
+      targetText: "",
+      startTime: null,
+      elapsedSec: 0,
+      timer: null,
+      correctChars: 0,
+      errors: 0,
+      finished: false
+    };
+
+    function loadSnippets() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(data) ? data : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSnippets() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snippets));
+    }
+
+    function loadAppStats() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STATS_KEY));
+        return {
+          bestWpm: Number(data?.bestWpm || 0),
+          bestAccuracy: Number(data?.bestAccuracy || 100),
+          lastResult: data?.lastResult || "—"
+        };
+      } catch {
+        return { bestWpm: 0, bestAccuracy: 100, lastResult: "—" };
+      }
+    }
+
+    function saveAppStats() {
+      localStorage.setItem(STATS_KEY, JSON.stringify(appStats));
+    }
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+    }
+
+    function normalizeCode(str = "") {
+      return String(str).replace(/\r/g, "");
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr);
+      return d.toLocaleString("uz-UZ");
+    }
+
+    function setTagMode(isPractice) {
+      modePracticeTag.classList.toggle("active", isPractice);
+      modeGhostTag.classList.toggle("active", !isPractice);
+    }
+
+    function renderTopStats() {
+      snippetCount.textContent = snippets.length;
+      ghostInfo.textContent = currentGhostMatch ? currentGhostMatch.title : "yo‘q";
+      bestWpmValue.textContent = Math.round(appStats.bestWpm || 0);
+      bestAccuracyValue.textContent = Math.round(appStats.bestAccuracy || 100) + "%";
+      lastResultValue.textContent = appStats.lastResult || "—";
+    }
+
+    function renderPracticeTargets() {
+      practiceTargetSelect.innerHTML = `<option value="">Practice snippet tanlang</option>`;
+      if (!snippets.length) return;
+
+      const sorted = [...snippets].sort((a,b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+      for (const snip of sorted) {
+        const option = document.createElement("option");
+        option.value = snip.id;
+        option.textContent = `${snip.title} (${(snip.language || "other").toUpperCase()})`;
+        practiceTargetSelect.appendChild(option);
+      }
+    }
+
+    function renderSnippets() {
+      if (!snippets.length) {
+        snippetList.innerHTML = `
+          <div class="empty">
+            Hozircha snippet yo‘q. Kod yozib <b>Saqlash</b> tugmasini bosing ✨
+          </div>
+        `;
+        renderTopStats();
+        renderPracticeTargets();
+        return;
+      }
+
+      const sorted = [...snippets].sort((a,b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+
+      snippetList.innerHTML = sorted.map(snip => {
+        const preview = (snip.code || "").slice(0, 260);
+        return `
+          <div class="snippet">
+            <div class="snippet-top">
+              <div>
+                <h3>${escapeHtml(snip.title || "Nomsiz snippet")}</h3>
+                <div class="snippet-meta">
+                  ${(snip.language || "other").toUpperCase()} • Yangilangan: ${formatDate(snip.updatedAt)}
+                </div>
+              </div>
+              <div class="badge">📝</div>
+            </div>
+
+            <div class="snippet-preview">${escapeHtml(preview || "// bo'sh")}</div>
+
+            <div class="snippet-actions">
+              <button class="btn-secondary small-btn" onclick="openSnippet('${snip.id}')">Ochish</button>
+              <button class="btn-secondary small-btn" onclick="useAsPractice('${snip.id}')">Practice</button>
+              <button class="btn-secondary small-btn" onclick="duplicateSnippet('${snip.id}')">Nusxa</button>
+              <button class="btn-danger small-btn" onclick="deleteSnippet('${snip.id}')">O‘chirish</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderTopStats();
+      renderPracticeTargets();
+    }
+
+    function saveCurrentSnippet() {
+      const title = titleInput.value.trim();
+      const code = normalizeCode(codeEditor.value);
+      const language = languageSelect.value;
+
+      if (!title) {
+        alert("Snippet nomini kiriting.");
+        return;
+      }
+      if (!code.trim()) {
+        alert("Avval kod yozing.");
+        return;
+      }
+
+      const existing = snippets.find(s => s.title.toLowerCase() === title.toLowerCase());
+
+      if (existing) {
+        existing.code = code;
+        existing.language = language;
+        existing.updatedAt = new Date().toISOString();
+      } else {
+        snippets.push({
+          id: uid(),
+          title,
+          language,
+          code,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        });
+      }
+
+      saveSnippets();
+      renderSnippets();
+      updateRender();
+      alert("Snippet saqlandi ✨");
+    }
+
+    function clearEditor() {
+      titleInput.value = "";
+      codeEditor.value = "";
+      currentGhostMatch = null;
+      renderPre.innerHTML = "";
+      ghostStatus.textContent = "Snippetni yozishni boshlang";
+      resetPractice(false);
+      renderTopStats();
+      codeEditor.focus();
+    }
+
+    function pickRandomSnippet() {
+      if (!snippets.length) {
+        alert("Avval snippet saqlang.");
+        return;
+      }
+      const random = snippets[Math.floor(Math.random() * snippets.length)];
+      currentTrainSnippet = random;
+      trainCode.textContent = random.code || "// bo'sh";
+    }
+
+    function insertTrainToEditor() {
+      if (!currentTrainSnippet) {
+        alert("Avval random snippet chiqaring.");
+        return;
+      }
+      titleInput.value = currentTrainSnippet.title + " (practice)";
+      languageSelect.value = currentTrainSnippet.language || "javascript";
+      codeEditor.value = currentTrainSnippet.code;
+      updateRender();
+      codeEditor.focus();
+    }
+
+    function getSnippetById(id) {
+      return snippets.find(s => s.id === id) || null;
+    }
+
+    function setPracticeTargetById(id, autoStart = false) {
+      const snip = getSnippetById(id);
+      if (!snip) return;
+
+      practiceTargetSelect.value = snip.id;
+      practiceTargetMini.textContent = snip.title;
+      currentTargetName.textContent = snip.title;
+      trainCode.textContent = snip.code || "// bo'sh";
+
+      if (autoStart) {
+        startPracticeWithSnippet(snip);
+      }
+    }
+
+    function startPracticeWithSelected() {
+      const id = practiceTargetSelect.value;
+      if (!id) {
+        alert("Avval practice snippet tanlang.");
+        return;
+      }
+      const snip = getSnippetById(id);
+      if (!snip) {
+        alert("Snippet topilmadi.");
+        return;
+      }
+      startPracticeWithSnippet(snip);
+    }
+
+    function startPracticeWithSnippet(snip) {
+      if (!snip || !snip.code.trim()) {
+        alert("Practice uchun yaroqli snippet topilmadi.");
+        return;
+      }
+
+      resetPractice(false);
+
+      practice.active = true;
+      practice.snippetId = snip.id;
+      practice.targetText = normalizeCode(snip.code);
+      practice.startTime = Date.now();
+      practice.elapsedSec = 0;
+      practice.correctChars = 0;
+      practice.errors = 0;
+      practice.finished = false;
+
+      titleInput.value = snip.title + " (practice)";
+      languageSelect.value = snip.language || "javascript";
+      codeEditor.value = "";
+      currentGhostMatch = null;
+
+      practiceState.textContent = "practice ketmoqda";
+      practiceStateTop.textContent = "practice";
+      currentTargetName.textContent = snip.title;
+      practiceTargetMini.textContent = snip.title;
+      ghostStatus.textContent = `"${snip.title}" practice boshlandi`;
+      setTagMode(true);
+
+      practice.timer = setInterval(() => {
+        if (!practice.active) return;
+        practice.elapsedSec = Math.floor((Date.now() - practice.startTime) / 1000);
+        updatePracticeMetrics();
+      }, 1000);
+
+      updatePracticeMetrics();
+      updateRender();
+      codeEditor.focus();
+    }
+
+    function resetPractice(clearTarget = true) {
+      if (practice.timer) {
+        clearInterval(practice.timer);
+        practice.timer = null;
+      }
+
+      practice.active = false;
+      practice.snippetId = clearTarget ? null : practice.snippetId;
+      practice.targetText = clearTarget ? "" : practice.targetText;
+      practice.startTime = null;
+      practice.elapsedSec = 0;
+      practice.correctChars = 0;
+      practice.errors = 0;
+      practice.finished = false;
+
+      wpmValue.textContent = "0";
+      cpmValue.textContent = "0";
+      accuracyValue.textContent = "100%";
+      errorValue.textContent = "0";
+      progressValue.textContent = "0%";
+      timeValue.textContent = "0s";
+      typedValue.textContent = "0";
+      correctValue.textContent = "0";
+      progressFill.style.width = "0%";
+
+      practiceState.textContent = "tayyor";
+      practiceStateTop.textContent = "tayyor";
+      if (clearTarget) {
+        currentTargetName.textContent = "yo‘q";
+        practiceTargetMini.textContent = "yo‘q";
+      }
+      setTagMode(false);
+    }
+
+    function finishPractice() {
+      if (!practice.active || practice.finished) return;
+
+      practice.finished = true;
+      practice.active = false;
+      if (practice.timer) {
+        clearInterval(practice.timer);
+        practice.timer = null;
+      }
+
+      updatePracticeMetrics();
+
+      const wpm = Number(wpmValue.textContent) || 0;
+      const acc = parseFloat((accuracyValue.textContent || "0").replace("%","")) || 0;
+
+      if (wpm > appStats.bestWpm) appStats.bestWpm = wpm;
+      if (acc > appStats.bestAccuracy) appStats.bestAccuracy = acc;
+      appStats.lastResult = `${Math.round(wpm)} WPM • ${Math.round(acc)}%`;
+
+      saveAppStats();
+      renderTopStats();
+
+      practiceState.textContent = "yakunlandi 🎉";
+      practiceStateTop.textContent = "yakunlandi";
+      ghostStatus.textContent = "Practice tugadi 🎉";
+      setTagMode(false);
+    }
+
+    function countPrefixErrors(typed, target) {
+      const len = Math.min(typed.length, target.length);
+      let errors = 0;
+      for (let i = 0; i < len; i++) {
+        if (typed[i] !== target[i]) errors++;
+      }
+      if (typed.length > target.length) {
+        errors += typed.length - target.length;
+      }
+      return errors;
+    }
+
+    function findBestGhostMatch(inputText) {
+      const typed = normalizeCode(inputText);
+      const typedTrim = typed.trim();
+
+      if (!typedTrim) return null;
+
+      const currentLanguage = languageSelect.value;
+      let best = null;
+
+      for (const snip of snippets) {
+        const code = normalizeCode(snip.code || "");
+        if (!code.trim()) continue;
+        if (typed.length > code.length) continue;
+
+        const errors = countPrefixErrors(typed, code);
+
+        // 1 yoki 2 ta xatoda ghost chiqmaydi
+        if (errors < GHOST_ERROR_THRESHOLD) continue;
+
+        const remaining = code.slice(typed.length);
+        if (!remaining) continue;
+
+        const languageBonus = (snip.language === currentLanguage) ? 40 : 0;
+        const score = typed.length + languageBonus - errors;
+
+        if (!best || score > best.score) {
+          best = {
+            snippet: snip,
+            remaining,
+            score,
+            errors
+          };
+        }
+      }
+
+      if (!best) return null;
+
+      return {
+        title: best.snippet.title,
+        language: best.snippet.language,
+        remaining: best.remaining,
+        fullCode: best.snippet.code,
+        errors: best.errors
+      };
+    }
+
+    function getActiveTargetText() {
+      if (practice.active && practice.targetText) return practice.targetText;
+
+      // ghost uchun eng yaqin snippetni qidiramiz
+      const typed = normalizeCode(codeEditor.value);
+      if (!typed.trim()) return "";
+
+      let best = null;
+      const currentLanguage = languageSelect.value;
+
+      for (const snip of snippets) {
+        const code = normalizeCode(snip.code || "");
+        if (!code.trim()) continue;
+        if (typed.length > code.length) continue;
+
+        // typed snippet boshiga mos tushishi kerak bo'lmasa ham
+        // highlight ko'rsatish uchun eng yaqin prefixni tanlaymiz
+        let score = 0;
+        const len = Math.min(typed.length, code.length);
+        for (let i = 0; i < len; i++) {
+          if (typed[i] === code[i]) score += 2;
+          else score -= 1;
+        }
+        if (snip.language === currentLanguage) score += 20;
+
+        if (!best || score > best.score) {
+          best = { code, title: snip.title, score };
+        }
+      }
+
+      return best ? best.code : "";
+    }
+
+    function buildHighlightedHtml(typed, target, ghostRemaining = "") {
+      let html = "";
+      const typedLen = typed.length;
+
+      if (!typedLen && !ghostRemaining) return "";
+
+      if (!target) {
+        html += `<span class="plain-typed">${escapeHtml(typed)}</span>`;
+        return html;
+      }
+
+      for (let i = 0; i < typedLen; i++) {
+        const ch = typed[i];
+        const safe = escapeHtml(ch === "\n" ? "\n" : ch);
+
+        if (i >= target.length) {
+          html += `<span class="char-extra">${safe}</span>`;
+        } else if (typed[i] === target[i]) {
+          html += `<span class="char-correct">${safe}</span>`;
+        } else {
+          html += `<span class="char-wrong">${safe}</span>`;
+        }
+      }
+
+      if (ghostRemaining) {
+        html += `<span class="ghost-tail">${escapeHtml(ghostRemaining)}</span>`;
+      }
+
+      // pre bo'sh bo'lib qolmasligi uchun
+      if (!html) html = " ";
+      return html;
+    }
+
+    function updateRender() {
+      const typed = normalizeCode(codeEditor.value);
+
+      // PRACTICE MODE
+      if (practice.active && practice.targetText) {
+        const target = practice.targetText;
+        const remaining = target.startsWith(typed) ? target.slice(typed.length) : "";
+        renderPre.innerHTML = buildHighlightedHtml(typed, target, remaining);
+        currentGhostMatch = { title: getSnippetById(practice.snippetId)?.title || "practice", remaining };
+        ghostStatus.textContent = practice.finished
+          ? "Practice tugadi"
+          : `Practice target: ${getSnippetById(practice.snippetId)?.title || "snippet"}`;
+        syncRenderScroll();
+        renderTopStats();
+        return;
+      }
+
+      // NORMAL MODE
+      if (!typed.trim()) {
+        currentGhostMatch = null;
+        renderPre.innerHTML = "";
+        ghostStatus.textContent = "Snippetni yozishni boshlang";
+        renderTopStats();
+        return;
+      }
+
+      const target = getActiveTargetText();
+      const match = findBestGhostMatch(typed);
+
+      // Ghost faqat 3+ xatoda chiqadi
+      let ghostRemaining = "";
+      if (match) {
+        currentGhostMatch = match;
+        ghostRemaining = match.remaining;
+        ghostStatus.textContent = `"${match.title}" continuation topildi 👻 (${match.errors} ta xato)`;
+      } else {
+        currentGhostMatch = null;
+        ghostStatus.textContent = `Ghost chiqishi uchun kamida ${GHOST_ERROR_THRESHOLD} ta xato bo‘lishi kerak`;
+      }
+
+      renderPre.innerHTML = buildHighlightedHtml(typed, target, ghostRemaining);
+      renderTopStats();
+      syncRenderScroll();
+    }
+
+    function acceptGhostText() {
+      if (!currentGhostMatch || !currentGhostMatch.remaining) return false;
+
+      codeEditor.value += currentGhostMatch.remaining;
+      updateRender();
+
+      const end = codeEditor.value.length;
+      codeEditor.focus();
+      codeEditor.setSelectionRange(end, end);
+      return true;
+    }
+
+    function syncRenderScroll() {
+      renderPre.scrollTop = codeEditor.scrollTop;
+      renderPre.scrollLeft = codeEditor.scrollLeft;
+    }
+
+    function updatePracticeMetrics() {
+      if (!practice.targetText) return;
+
+      const typed = normalizeCode(codeEditor.value);
+      const target = practice.targetText;
+
+      let correct = 0;
+      let errors = 0;
+
+      for (let i = 0; i < typed.length; i++) {
+        if (typed[i] === target[i]) correct++;
+        else errors++;
+      }
+
+      practice.correctChars = correct;
+      practice.errors = errors;
+
+      const elapsedSec = practice.startTime
+        ? Math.max(1, Math.floor((Date.now() - practice.startTime) / 1000))
+        : 1;
+
+      const minutes = elapsedSec / 60;
+      const cpm = Math.round(typed.length / minutes);
+      const wpm = Math.round((typed.length / 5) / minutes);
+      const accuracy = typed.length ? Math.max(0, (correct / typed.length) * 100) : 100;
+      const progress = target.length ? Math.min(100, (correct / target.length) * 100) : 0;
+
+      wpmValue.textContent = isFinite(wpm) ? wpm : 0;
+      cpmValue.textContent = isFinite(cpm) ? cpm : 0;
+      accuracyValue.textContent = Math.round(accuracy) + "%";
+      errorValue.textContent = errors;
+      progressValue.textContent = Math.round(progress) + "%";
+      timeValue.textContent = elapsedSec + "s";
+      typedValue.textContent = typed.length;
+      correctValue.textContent = correct;
+      progressFill.style.width = Math.max(0, Math.min(100, progress)) + "%";
+
+      if (typed.length >= target.length && typed === target) {
+        finishPractice();
+      }
+    }
+
+    window.openSnippet = function(id) {
+      const snip = getSnippetById(id);
+      if (!snip) return;
+      resetPractice(false);
+      titleInput.value = snip.title;
+      languageSelect.value = snip.language || "javascript";
+      codeEditor.value = snip.code;
+      updateRender();
+      codeEditor.focus();
+    };
+
+    window.useAsPractice = function(id) {
+      const snip = getSnippetById(id);
+      if (!snip) return;
+      setPracticeTargetById(id, true);
+    };
+
+    window.duplicateSnippet = function(id) {
+      const snip = getSnippetById(id);
+      if (!snip) return;
+
+      const copy = {
+        ...snip,
+        id: uid(),
+        title: snip.title + " (copy)",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      snippets.push(copy);
+      saveSnippets();
+      renderSnippets();
+      updateRender();
+    };
+
+    window.deleteSnippet = function(id) {
+      const snip = getSnippetById(id);
+      if (!snip) return;
+
+      const ok = confirm(`"${snip.title}" snippetini o‘chirmoqchimisiz?`);
+      if (!ok) return;
+
+      snippets = snippets.filter(s => s.id !== id);
+      saveSnippets();
+      renderSnippets();
+
+      if (practice.snippetId === id) {
+        resetPractice();
+      }
+
+      if (titleInput.value === snip.title || titleInput.value === snip.title + " (practice)") {
+        clearEditor();
+      } else {
+        updateRender();
+      }
+    };
+
+    saveBtn.addEventListener("click", saveCurrentSnippet);
+    newBtn.addEventListener("click", clearEditor);
+    trainBtn.addEventListener("click", pickRandomSnippet);
+    randomTrainBtn.addEventListener("click", pickRandomSnippet);
+    insertTrainBtn.addEventListener("click", insertTrainToEditor);
+    startPracticeBtn.addEventListener("click", startPracticeWithSelected);
+
+    practiceFromTrainBtn.addEventListener("click", () => {
+      if (!currentTrainSnippet) {
+        alert("Avval random snippet chiqaring.");
+        return;
+      }
+      setPracticeTargetById(currentTrainSnippet.id, true);
+    });
+
+    practiceTargetSelect.addEventListener("change", () => {
+      const id = practiceTargetSelect.value;
+      if (!id) return;
+      const snip = getSnippetById(id);
+      if (!snip) return;
+      practiceTargetMini.textContent = snip.title;
+      currentTargetName.textContent = snip.title;
+      trainCode.textContent = snip.code || "// bo'sh";
+    });
+
+    codeEditor.addEventListener("input", () => {
+      updateRender();
+      if (practice.active) updatePracticeMetrics();
+    });
+
+    codeEditor.addEventListener("scroll", syncRenderScroll);
+    codeEditor.addEventListener("click", updateRender);
+    codeEditor.addEventListener("keyup", () => {
+      updateRender();
+      if (practice.active) updatePracticeMetrics();
+    });
+
+    codeEditor.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        saveCurrentSnippet();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        const accepted = acceptGhostText();
+        if (accepted) {
+          e.preventDefault();
+          if (practice.active) updatePracticeMetrics();
+          return;
+        }
+
+        e.preventDefault();
+        const start = codeEditor.selectionStart;
+        const end = codeEditor.selectionEnd;
+        const value = codeEditor.value;
+        codeEditor.value = value.slice(0, start) + "  " + value.slice(end);
+        codeEditor.selectionStart = codeEditor.selectionEnd = start + 2;
+        updateRender();
+        if (practice.active) updatePracticeMetrics();
+      }
+    });
+
+    renderSnippets();
+    renderTopStats();
+    resetPractice();
+
+    if (snippets.length) {
+      currentTrainSnippet = snippets[0];
+      trainCode.textContent = snippets[0].code || "Hozircha snippet tanlanmagan.";
+    }
+
+    updateRender();
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X/R Planner</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1:#f4f7fb;
+      --bg-2:#e9eef5;
+      --card:#ffffff;
+      --text:#17212b;
+      --muted:#64748b;
+      --line:#dde6f0;
+
+      --primary:#2d4c72;
+      --primary-2:#4f7cac;
+      --accent:#b08d57;
+      --accent-2:#8b6b3e;
+      --success:#1f8f5f;
+      --danger:#c05a6b;
+      --violet:#6e5aa6;
+      --shadow:0 20px 50px rgba(26, 44, 73, 0.12);
+
+      --grad-main:linear-gradient(135deg,#2d4c72 0%, #4f7cac 100%);
+      --grad-gold:linear-gradient(135deg,#c4a269 0%, #9b7a46 100%);
+      --grad-violet:linear-gradient(135deg,#6f63a8 0%, #8a79cf 100%);
+      --grad-green:linear-gradient(135deg,#22885f 0%, #3fa87d 100%);
+      --grad-danger:linear-gradient(135deg,#c56473 0%, #df7f8d 100%);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Manrope',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(79,124,172,.10), transparent 20%),
+        radial-gradient(circle at 85% 10%, rgba(176,141,87,.12), transparent 18%),
+        radial-gradient(circle at 85% 85%, rgba(110,90,166,.10), transparent 22%),
+        linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .app{
+      max-width:1200px;
+      margin:0 auto;
+      padding:18px 14px 40px;
+      display:none;
+      animation:fadeIn .7s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(12px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    /* floating shapes */
+    .bg-orb{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(12px);
+      opacity:.25;
+      z-index:0;
+      pointer-events:none;
+      animation:floaty 8s ease-in-out infinite;
+    }
+    .orb1{width:180px;height:180px;background:#86a9d1;top:90px;left:-60px;}
+    .orb2{width:160px;height:160px;background:#d4b078;top:220px;right:-50px;animation-delay:1s;}
+    .orb3{width:130px;height:130px;background:#a79ad8;bottom:60px;left:10%;animation-delay:2s;}
+    @keyframes floaty{
+      0%,100%{transform:translateY(0px)}
+      50%{transform:translateY(-18px)}
+    }
+
+    /* LOCK SCREEN */
+    .lock-screen{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(79,124,172,0.18), transparent 24%),
+        radial-gradient(circle at 80% 15%, rgba(176,141,87,0.16), transparent 24%),
+        radial-gradient(circle at 85% 85%, rgba(91,86,117,0.14), transparent 25%),
+        linear-gradient(135deg,#edf2f7,#e8eef6);
+      backdrop-filter: blur(10px);
+      transition:.35s ease;
+    }
+    .lock-card{
+      width:100%;
+      max-width:430px;
+      background:rgba(255,255,255,.95);
+      border:1px solid var(--line);
+      border-radius:30px;
+      box-shadow:0 30px 80px rgba(20,37,63,.18);
+      padding:34px 26px;
+      text-align:center;
+      animation:pop .5s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .lock-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(79,124,172,.08), transparent 25%),
+        radial-gradient(circle at 90% 10%, rgba(176,141,87,.08), transparent 25%);
+      pointer-events:none;
+    }
+    @keyframes pop{
+      from{opacity:0; transform:translateY(20px) scale(.96)}
+      to{opacity:1; transform:translateY(0) scale(1)}
+    }
+    .lock-logo{
+      width:88px;height:88px;border-radius:28px;
+      margin:0 auto 18px;
+      background:var(--grad-main);
+      color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      font-size:30px;font-weight:900;letter-spacing:.08em;
+      box-shadow:0 20px 45px rgba(31,58,95,.22);
+      position:relative;
+      z-index:1;
+    }
+    .lock-card h2{
+      margin:0 0 8px;
+      font-size:30px;
+      color:var(--primary);
+      position:relative;z-index:1;
+    }
+    .lock-card p{
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.7;
+      font-weight:600;
+      position:relative;z-index:1;
+    }
+    .lock-card input{
+      width:100%;
+      border:1px solid var(--line);
+      background:#f8fbff;
+      border-radius:18px;
+      padding:16px;
+      outline:none;
+      font-size:15px;
+      color:var(--text);
+      font-weight:800;
+      transition:.25s ease;
+      margin-bottom:12px;
+      position:relative;z-index:1;
+    }
+    .lock-card input:focus{
+      border-color:#9bb7d6;
+      box-shadow:0 0 0 4px rgba(79,124,172,.12);
+    }
+    .lock-card button{
+      width:100%;
+      border:none;
+      cursor:pointer;
+      padding:15px 18px;
+      border-radius:18px;
+      font-size:15px;
+      font-weight:900;
+      color:#fff;
+      background:var(--grad-main);
+      transition:.25s ease;
+      box-shadow:0 14px 34px rgba(60,90,130,.18);
+      position:relative;z-index:1;
+    }
+    .lock-card button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 38px rgba(60,90,130,.22);
+    }
+    .lock-error{
+      min-height:22px;
+      margin-top:12px;
+      color:var(--danger);
+      font-size:14px;
+      font-weight:800;
+      position:relative;z-index:1;
+    }
+    .shake{animation:shakeX .4s ease}
+    @keyframes shakeX{
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-8px)}
+      40%{transform:translateX(8px)}
+      60%{transform:translateX(-6px)}
+      80%{transform:translateX(6px)}
+    }
+
+    /* HEADER */
+    .hero{
+      position:relative;
+      z-index:1;
+      background:rgba(255,255,255,.78);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      padding:22px;
+      margin-bottom:18px;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(79,124,172,.12), transparent 25%),
+        radial-gradient(circle at 90% 15%, rgba(176,141,87,.12), transparent 25%),
+        linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,.05));
+      pointer-events:none;
+    }
+    .hero-top{
+      position:relative;
+      z-index:1;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .brand-box{
+      width:74px;height:74px;border-radius:24px;
+      background:var(--grad-main);
+      color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      font-size:26px;font-weight:900;letter-spacing:.08em;
+      box-shadow:0 18px 36px rgba(45,76,114,.22);
+      flex-shrink:0;
+      animation:softPulse 3s ease-in-out infinite;
+    }
+    @keyframes softPulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.04)}
+    }
+    .hero-title{
+      flex:1;
+      min-width:220px;
+    }
+    .arabic{
+      font-family:'Noto Naskh Arabic',serif;
+      font-size:36px;
+      color:var(--primary);
+      line-height:1.3;
+      margin:0;
+      animation:fadeIn .8s ease;
+    }
+    .sub{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .top-stats{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+    .mini-stat{
+      background:rgba(255,255,255,.82);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:16px;
+      box-shadow:0 12px 30px rgba(40,55,80,.08);
+      animation:rise .55s ease both;
+    }
+    .mini-stat:nth-child(2){animation-delay:.08s}
+    .mini-stat:nth-child(3){animation-delay:.16s}
+    .mini-stat:nth-child(4){animation-delay:.24s}
+    @keyframes rise{
+      from{opacity:0; transform:translateY(16px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+    .mini-label{
+      font-size:12px;
+      font-weight:800;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:8px;
+    }
+    .mini-value{
+      font-size:26px;
+      font-weight:900;
+      color:var(--primary);
+    }
+    .mini-hint{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    /* NAV */
+    .nav-wrap{
+      position:sticky;
+      top:10px;
+      z-index:10;
+      margin-bottom:18px;
+    }
+    .nav-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      background:rgba(255,255,255,.75);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.8);
+      padding:12px;
+      border-radius:24px;
+      box-shadow:var(--shadow);
+    }
+    .nav-card{
+      border:none;
+      cursor:pointer;
+      border-radius:22px;
+      padding:16px 14px;
+      color:#fff;
+      text-align:left;
+      min-height:90px;
+      transition:.28s ease;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 14px 30px rgba(30,40,60,.12);
+    }
+    .nav-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,rgba(255,255,255,.18),transparent);
+      pointer-events:none;
+    }
+    .nav-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 36px rgba(30,40,60,.18);
+    }
+    .nav-card.active{
+      outline:3px solid rgba(255,255,255,.75);
+      transform:translateY(-2px) scale(1.01);
+    }
+    .nav-card .icon{
+      font-size:22px;
+      margin-bottom:10px;
+      display:block;
+    }
+    .nav-card .name{
+      font-size:15px;
+      font-weight:900;
+      margin-bottom:5px;
+    }
+    .nav-card .desc{
+      font-size:12px;
+      opacity:.92;
+      line-height:1.45;
+      font-weight:600;
+    }
+    .nav-tasks{background:var(--grad-main)}
+    .nav-prayers{background:var(--grad-green)}
+    .nav-qazo{background:var(--grad-violet)}
+    .nav-quran{background:var(--grad-gold)}
+
+    /* SECTION */
+    .section{
+      display:none;
+      position:relative;
+      z-index:1;
+      animation:sectionIn .45s ease;
+    }
+    .section.active{display:block}
+    @keyframes sectionIn{
+      from{opacity:0; transform:translateY(12px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:18px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.84);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.85);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255,255,255,.45), transparent 30%);
+      pointer-events:none;
+    }
+    .card-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      padding:20px 20px 0;
+      position:relative;
+      z-index:1;
+      flex-wrap:wrap;
+    }
+    .card-title{
+      font-size:22px;
+      font-weight:900;
+      color:var(--primary);
+      margin:0;
+    }
+    .card-sub{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      line-height:1.6;
+    }
+    .card-body{
+      padding:18px 20px 20px;
+      position:relative;
+      z-index:1;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:900;
+      color:#fff;
+      box-shadow:0 10px 24px rgba(30,40,60,.12);
+      animation:floaty 4s ease-in-out infinite;
+    }
+    .badge.blue{background:var(--grad-main)}
+    .badge.green{background:var(--grad-green)}
+    .badge.violet{background:var(--grad-violet)}
+    .badge.gold{background:var(--grad-gold)}
+
+    .form-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .input{
+      flex:1;
+      min-width:180px;
+      background:#f9fbff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:15px 16px;
+      font-size:14px;
+      font-weight:700;
+      color:var(--text);
+      outline:none;
+      transition:.25s ease;
+    }
+    .input:focus{
+      border-color:#9bb7d6;
+      box-shadow:0 0 0 4px rgba(79,124,172,.12);
+      transform:translateY(-1px);
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:18px;
+      padding:14px 18px;
+      font-size:14px;
+      font-weight:900;
+      transition:.25s ease;
+      color:#fff;
+      box-shadow:0 12px 28px rgba(30,40,60,.14);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 34px rgba(30,40,60,.18);
+    }
+    .btn:active{transform:translateY(0)}
+    .btn-main{background:var(--grad-main)}
+    .btn-green{background:var(--grad-green)}
+    .btn-violet{background:var(--grad-violet)}
+    .btn-gold{background:var(--grad-gold)}
+    .btn-danger{background:var(--grad-danger)}
+    .btn-soft{
+      background:#eef4fb;
+      color:var(--primary);
+      box-shadow:none;
+      border:1px solid var(--line);
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-bottom:16px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(246,249,253,.85));
+      border-radius:22px;
+      padding:16px;
+      min-height:100px;
+      box-shadow:0 12px 26px rgba(34,48,75,.06);
+      transition:.25s ease;
+    }
+    .stat:hover{transform:translateY(-2px)}
+    .stat .label{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:8px;
+    }
+    .stat .value{
+      font-size:28px;
+      font-weight:900;
+      color:var(--primary);
+      margin-bottom:6px;
+    }
+    .stat .hint{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.5;
+      font-weight:700;
+    }
+
+    .progress-wrap{margin-top:10px}
+    .progress-label{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:13px;
+      font-weight:800;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    .progress{
+      width:100%;
+      height:14px;
+      background:#e8eef5;
+      border-radius:999px;
+      overflow:hidden;
+      position:relative;
+    }
+    .progress-bar{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      transition:width .45s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .progress-bar::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+      animation:shine 2.2s linear infinite;
+    }
+    @keyframes shine{
+      from{transform:translateX(-100%)}
+      to{transform:translateX(100%)}
+    }
+    .bar-blue{background:var(--grad-main)}
+    .bar-green{background:var(--grad-green)}
+    .bar-violet{background:var(--grad-violet)}
+    .bar-gold{background:var(--grad-gold)}
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:10px;
+    }
+    .empty{
+      text-align:center;
+      padding:22px;
+      border:1px dashed #cfd9e5;
+      border-radius:20px;
+      color:var(--muted);
+      font-weight:700;
+      background:rgba(248,250,253,.7);
+    }
+
+    .task-item, .log-item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.82);
+      border-radius:22px;
+      padding:14px;
+      box-shadow:0 12px 24px rgba(35,50,80,.06);
+      animation:itemIn .35s ease;
+    }
+    @keyframes itemIn{
+      from{opacity:0; transform:translateY(10px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .task-left, .log-left{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      flex:1;
+      min-width:0;
+    }
+
+    .task-check{
+      width:22px;height:22px;border-radius:8px;
+      border:2px solid #bfd0e3;
+      background:#fff;
+      flex-shrink:0;
+      margin-top:2px;
+      position:relative;
+      transition:.25s ease;
+    }
+    .task-item.done .task-check{
+      background:linear-gradient(135deg,#22885f,#3fa87d);
+      border-color:#22885f;
+      box-shadow:0 8px 20px rgba(34,136,95,.18);
+    }
+    .task-item.done .task-check::after{
+      content:"✓";
+      position:absolute;
+      inset:0;
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:13px;font-weight:900;
+    }
+
+    .task-title{
+      font-size:15px;
+      font-weight:900;
+      color:var(--text);
+      line-height:1.55;
+      word-break:break-word;
+    }
+    .task-meta, .log-meta{
+      margin-top:5px;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:700;
+      line-height:1.5;
+    }
+    .task-item.done .task-title{
+      text-decoration:line-through;
+      opacity:.72;
+    }
+
+    .actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .mini-btn{
+      border:none;
+      cursor:pointer;
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:12px;
+      font-weight:900;
+      color:#fff;
+      transition:.22s ease;
+      box-shadow:0 8px 20px rgba(30,40,60,.10);
+      white-space:nowrap;
+    }
+    .mini-btn:hover{transform:translateY(-1px)}
+    .mini-btn.done{background:var(--grad-green)}
+    .mini-btn.undo{background:var(--grad-main)}
+    .mini-btn.delete{background:var(--grad-danger)}
+
+    .prayer-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:10px;
+      margin:12px 0 16px;
+    }
+    .prayer-box{
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(245,249,253,.88));
+      padding:14px 10px;
+      text-align:center;
+      box-shadow:0 12px 24px rgba(35,50,80,.06);
+      transition:.25s ease;
+      display: block;
+      cursor: pointer;
+    }
+    .prayer-box:hover{transform:translateY(-2px)}
+    .prayer-box input{
+      width:20px;
+      height:20px;
+      accent-color:#22885f;
+      cursor:pointer;
+      margin-top:8px;
+    }
+    .prayer-name{
+      font-size:14px;
+      font-weight:900;
+      color:var(--primary);
+      margin-bottom:4px;
+    }
+    .prayer-time{
+      font-size:11px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      background:#eef4fb;
+      color:var(--primary);
+      border:1px solid var(--line);
+      margin-bottom:14px;
+    }
+
+    .small-note{
+      font-size:12px;
+      color:var(--muted);
+      font-weight:700;
+      line-height:1.7;
+      margin-top:10px;
+    }
+
+    .footer-note{
+      margin-top:22px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:700;
+      padding:14px;
+    }
+
+    @media (max-width: 1080px){
+      .grid{grid-template-columns:1fr}
+      .top-stats{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width: 760px){
+      .nav-grid{grid-template-columns:repeat(2,1fr)}
+      .top-stats{grid-template-columns:1fr 1fr}
+      .prayer-grid{grid-template-columns:repeat(3,1fr)}
+      .hero{padding:18px}
+      .arabic{font-size:28px}
+      .brand-box{width:66px;height:66px;font-size:24px}
+      .card-head,.card-body{padding-left:16px;padding-right:16px}
+    }
+
+    @media (max-width: 520px){
+      .top-stats{grid-template-columns:1fr}
+      .nav-grid{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:1fr}
+      .prayer-grid{grid-template-columns:1fr 1fr}
+      .hero-top{align-items:flex-start}
+      .arabic{font-size:24px}
+      .lock-card{padding:28px 18px}
+      .lock-card h2{font-size:26px}
+      .mini-btn{width:100%}
+      .actions{width:100%}
+      .task-item,.log-item{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-logo">X/R</div>
+      <h2>Saytga kirish</h2>
+      <p>Davom etish uchun maxfiy kodni kiriting (Parol: 1234)</p>
+      <input id="sitePassword" type="password" placeholder="Kod kiriting..." onkeydown="if(event.key==='Enter') checkPassword()" />
+      <button onclick="checkPassword()">Kirish</button>
+      <div id="lockError" class="lock-error"></div>
+    </div>
+  </div>
+
+  <div class="app" id="mainApp">
+
+    <section class="hero">
+      <div class="hero-top">
+        <div class="brand-box">X/R</div>
+
+        <div class="hero-title">
+          <h1 class="arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</h1>
+          <p class="sub">
+            Kunlik rejalaringiz, namozlaringiz, qazo namozlaringiz va Qur’on yodlash jarayoningizni bir joyda yuritadigan shaxsiy planner.
+          </p>
+        </div>
+      </div>
+
+      <div class="top-stats">
+        <div class="mini-stat">
+          <div class="mini-label">Jami coin</div>
+          <div class="mini-value" id="topCoins">0</div>
+          <div class="mini-hint">Kunlik vazifalardan yig‘iladi</div>
+        </div>
+
+        <div class="mini-stat">
+          <div class="mini-label">Namoz ball</div>
+          <div class="mini-value" id="topPrayerPoints">0</div>
+          <div class="mini-hint">1 ta namoz = 10 ball</div>
+        </div>
+
+        <div class="mini-stat">
+          <div class="mini-label">Qazo qoldi</div>
+          <div class="mini-value" id="topQazoLeft">2125</div>
+          <div class="mini-hint">O‘qilgan sari kamayadi</div>
+        </div>
+
+        <div class="mini-stat">
+          <div class="mini-label">Qur’on qoldi</div>
+          <div class="mini-value" id="topQuranLeft">6236</div>
+          <div class="mini-hint">Oyatlar kamayib boradi</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-wrap">
+      <div class="nav-grid">
+        <button class="nav-card nav-tasks active" onclick="showSection('tasks', this)">
+          <span class="icon">📝</span>
+          <div class="name">Kunlik vazifalar</div>
+          <div class="desc">Har vazifa bajarilganda +10 coin</div>
+        </button>
+
+        <button class="nav-card nav-prayers" onclick="showSection('prayers', this)">
+          <span class="icon">🕌</span>
+          <div class="name">Kunlik namozlar</div>
+          <div class="desc">5 mahal namoz va avtomatik ball</div>
+        </button>
+
+        <button class="nav-card nav-qazo" onclick="showSection('qazo', this)">
+          <span class="icon">📿</span>
+          <div class="name">Qazo namozlar</div>
+          <div class="desc">Qancha o‘qisangiz, qolgani kamayadi</div>
+        </button>
+
+        <button class="nav-card nav-quran" onclick="showSection('quran', this)">
+          <span class="icon">📖</span>
+          <div class="name">Qur’on yodlash</div>
+          <div class="desc">Oyat qo‘shib, progressni kuzatish</div>
+        </button>
+      </div>
+    </div>
+
+    <section class="section active" id="section-tasks">
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Kunlik vazifalar</h2>
+              <p class="card-sub">Har bir vazifani yozing. “Bajarildi” tugmasi bosilganda o‘sha vazifaga <b>10 coin</b> qo‘shiladi.</p>
+            </div>
+            <div class="badge blue">💰 Coin: <span id="tasksCoinBadge">0</span></div>
+          </div>
+
+          <div class="card-body">
+            <div class="form-row">
+              <input id="taskInput" class="input" type="text" placeholder="Masalan: Ingliz tili 30 daqiqa, kitob 20 sahifa..." onkeydown="if(event.key==='Enter') addTask()"/>
+              <button class="btn btn-main" onclick="addTask()">+ Vazifa qo‘shish</button>
+            </div>
+
+            <div class="list" id="taskList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Vazifalar statistikasi</h2>
+              <p class="card-sub">Bugungi va umumiy bajarilgan ishlaringizni shu yerdan ko‘rasiz.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="label">Jami vazifalar</div>
+                <div class="value" id="taskTotal">0</div>
+                <div class="hint">Yozilgan barcha vazifalar soni</div>
+              </div>
+
+              <div class="stat">
+                <div class="value" id="taskDone">0</div>
+                <div class="label">Bajarilgan</div>
+                <div class="hint">Bajarildi tugmasi bosilgan vazifalar</div>
+              </div>
+
+              <div class="stat">
+                <div class="label">Qolgan</div>
+                <div class="value" id="taskLeft">0</div>
+                <div class="hint">Hali bajarilmagan vazifalar</div>
+              </div>
+
+              <div class="stat">
+                <div class="label">Coin</div>
+                <div class="value" id="taskCoins">0</div>
+                <div class="hint">Har bajarilgan vazifa uchun +10</div>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Bajarilish progressi</span>
+                <span id="taskProgressText">0%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar bar-blue" id="taskProgressBar"></div>
+              </div>
+            </div>
+
+            <div class="small-note">
+              Tavsiya: vazifalarni juda katta yozmang. Masalan “Sport” o‘rniga “20 daqiqa yugurish” kabi aniq reja qiling.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section-prayers">
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Kunlik namozlar</h2>
+              <p class="card-sub">Bugun qaysi namozlarni o‘qiganingizni belgilang. Har o‘qilgan namoz uchun <b>10 ball</b>.</p>
+            </div>
+            <div class="badge green">🕌 Ball: <span id="prayerBadgePoints">0</span></div>
+          </div>
+
+          <div class="card-body">
+            <div class="pill">Bugungi sana: <span id="todayPrayerDate"></span></div>
+
+            <div class="prayer-grid">
+              <label class="prayer-box">
+                <div class="prayer-name">Bomdod</div>
+                <div class="prayer-time">Fajr</div>
+                <input type="checkbox" id="prayerBomdod" />
+              </label>
+
+              <label class="prayer-box">
+                <div class="prayer-name">Peshin</div>
+                <div class="prayer-time">Dhuhr</div>
+                <input type="checkbox" id="prayerPeshin" />
+              </label>
+
+              <label class="prayer-box">
+                <div class="prayer-name">Asr</div>
+                <div class="prayer-time">Asr</div>
+                <input type="checkbox" id="prayerAsr" />
+              </label>
+
+              <label class="prayer-box">
+                <div class="prayer-name">Shom</div>
+                <div class="prayer-time">Maghrib</div>
+                <input type="checkbox" id="prayerShom" />
+              </label>
+
+              <label class="prayer-box">
+                <div class="prayer-name">Xufton</div>
+                <div class="prayer-time">Isha</div>
+                <input type="checkbox" id="prayerXufton" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <button class="btn btn-green" onclick="savePrayer()">Namozlarni saqlash</button>
+            </div>
+
+            <div class="small-note">
+              Eslatma: bitta kun uchun bir marta saqlanadi. Shu kun uchun qayta saqlasangiz eski yozuv yangilanadi.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Namoz statistikasi</h2>
+              <p class="card-sub">Qancha namoz o‘qilganini va jami ballarni kuzatib boring.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="label">Bugun o‘qilgan</div>
+                <div class="value" id="prayerTodayCount">0</div>
+                <div class="hint">Bugungi 5 mahal ichidan nechtasi o‘qildi</div>
+              </div>
+
+              <div class="stat">
+                <div class="label">Bugungi ball</div>
+                <div class="value" id="prayerTodayPoints">0</div>
+                <div class="hint">Bugun: namoz soni × 10</div>
+              </div>
+
+              <div class="stat">
+                <div class="label">Jami o‘qilgan</div>
+                <div class="value" id="prayerTotalCount">0</div>
+                <div class="hint">Umumiy o‘qilgan namoz vaqtlari</div>
+              </div>
+
+              <div class="stat">
+                <div class="label">Jami ball</div>
+                <div class="value" id="prayerTotalPoints">0</div>
+                <div class="hint">Har namoz = 10 ball</div>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Bugungi namoz progressi</span>
+                <span id="prayerProgressText">0%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar bar-green" id="prayerProgressBar"></div>
+              </div>
+            </div>
+
+            <div class="list" id="prayerLogList" style="margin-top: 15px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section-qazo">
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Qazo namozlar</h2>
+              <p class="card-sub">Sizning boshlang‘ich qazo namozingiz <b>1 yil 2 oy (425 kun)</b> deb qo‘yilgan. Kunlik o‘qigan vaqtlaringizni kiritsangiz kamayib boradi.</p>
+            </div>
+            <div class="badge violet">📿 Qoldi: <span id="qazoBadgeLeft">2125</span></div>
+          </div>
+
+          <div class="card-body">
+            <div class="pill">Boshlang‘ich hisob: <span id="qazoInitialInfo">2125 vaqt</span></div>
+
+            <div class="form-row">
+              <input id="qazoInput" class="input" type="number" min="1" placeholder="Bugun nechta vaqt qazo namoz o‘qidingiz?" onkeydown="if(event.key==='Enter') addQazo()"/>
+              <button class="btn btn-violet" onclick="addQazo()">Qazo qo‘shish</button>
+            </div>
+
+            <div class="small-note">
+              Qazo hisoblash formulasi: 1 yil 2 oy = 425 kun. Har kuni 5 vaqt namozdan jami <b>2125 vaqt</b> qazo mavjud.
+            </div>
+
+            <div class="list" id="qazoList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Qazo statistikasi</h2>
+              <p class="card-sub">Qancha qazo o‘qilganini va yana qancha qolgani ko‘rinadi.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="label">Boshlang‘ich</div>
+                <div class="value">2125</div>
+                <div class="hint">Jami qazo vaqtlari soni</div>
+              </div>
+              <div class="stat">
+                <div class="label">O‘qildi</div>
+                <div class="value" id="qazoDone">0</div>
+                <div class="hint">Shu paytgacha o‘qilgan qazolar</div>
+              </div>
+              <div class="stat">
+                <div class="label">Qoldi</div>
+                <div class="value" id="qazoLeftText">2125</div>
+                <div class="hint">O‘qilishi kerak bo‘lgan qazolar</div>
+              </div>
+              <div class="stat">
+                <div class="label">Progress</div>
+                <div class="value" id="qazoPercentText">0%</div>
+                <div class="hint">Umumiy bajarilish foizi</div>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Qazo qutulish progressi</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar bar-violet" id="qazoProgressBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section-quran">
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Qur’on yodlash</h2>
+              <p class="card-sub">Qur’oni Karimda jami <b>6236 ta oyat</b> bor. Har kuni yodlagan oyatlaringiz sonini kiriting.</p>
+            </div>
+            <div class="badge gold">📖 Qoldi: <span id="quranBadgeLeft">6236</span></div>
+          </div>
+
+          <div class="card-body">
+            <div class="form-row">
+              <input id="quranInput" class="input" type="number" min="1" placeholder="Bugun nechta oyat yodladingiz?" onkeydown="if(event.key==='Enter') addQuran()"/>
+              <button class="btn btn-gold" onclick="addQuran()">Oyat qo‘shish</button>
+            </div>
+
+            <div class="list" id="quranList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Qur’on statistikasi</h2>
+              <p class="card-sub">Yodlash jarayoni foiz va oyat ko‘rinishida.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="label">Jami oyat</div>
+                <div class="value">6236</div>
+                <div class="hint">Qur’ondagi jami oyatlar soni</div>
+              </div>
+              <div class="stat">
+                <div class="label">Yodlandi</div>
+                <div class="value" id="quranDone">0</div>
+                <div class="hint">Siz yodlagan jami oyatlar</div>
+              </div>
+              <div class="stat">
+                <div class="label">Qoldi</div>
+                <div class="value" id="quranLeftText">6236</div>
+                <div class="hint">Yana yodlanishi kerak bo‘lgan oyat</div>
+              </div>
+              <div class="stat">
+                <div class="label">Progress</div>
+                <div class="value" id="quranPercentText">0%</div>
+                <div class="hint">Yodlash to‘liq progress foizi</div>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Yodlash progressi</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar bar-gold" id="quranProgressBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">X/R Planner © 2026. Kunlaringiz unumli va barakali o‘tsin!</div>
+  </div>
+
+  <script>
+    // Maxfiy parolni tekshirish
+    function checkPassword() {
+      const passInput = document.getElementById('sitePassword');
+      const errorDiv = document.getElementById('lockError');
+      const lockCard = document.getElementById('lockCard');
+      
+      if (passInput.value === '1234') {
+        document.getElementById('lockScreen').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('lockScreen').style.display = 'none';
+          document.getElementById('mainApp').style.display = 'block';
+          initApp();
+        }, 350);
+      } else {
+        errorDiv.innerText = 'Xato kod! Qaytadan urinib ko‘ring.';
+        lockCard.classList.add('shake');
+        setTimeout(() => lockCard.classList.remove('shake'), 400);
+      }
+    }
+
+    // Navigatsiya bo‘limlarini almashtirish
+    function showSection(sectionId, element) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-card').forEach(n => n.classList.remove('active'));
+      
+      document.getElementById('section-' + sectionId).classList.add('active');
+      element.classList.add('active');
+    }
+
+    // GLOBAL DATA STATE (localStorage bilan bog‘langan)
+    let state = {
+      coins: 0,
+      prayerPoints: 0,
+      tasks: [],
+      prayersLog: {}, // format: {"2026-06-26": [true, false, true, ...]}
+      qazoDone: 0,
+      qazoLogs: [],
+      quranDone: 0,
+      quranLogs: []
+    };
+
+    const TOTAL_QAZO = 2125;
+    const TOTAL_QURAN = 6236;
+
+    function initApp() {
+      // Sana qo'yish
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('todayPrayerDate').innerText = today;
+
+      // Ma'lumotlarni yuklash
+      if (localStorage.getItem('xr_planner_state')) {
+        state = JSON.parse(localStorage.getItem('xr_planner_state'));
+      }
+
+      // Bugungi namoz checkboxlarini holatini tiklash
+      if (state.prayersLog[today]) {
+        const checkBoxes = ['prayerBomdod', 'prayerPeshin', 'prayerAsr', 'prayerShom', 'prayerXufton'];
+        checkBoxes.forEach((id, index) => {
+          document.getElementById(id).checked = state.prayersLog[today][index] || false;
+        });
+      }
+
+      updateUI();
+    }
+
+    function saveState() {
+      localStorage.setItem('xr_planner_state', JSON.stringify(state));
+      updateUI();
+    }
+
+    function updateUI() {
+      const today = new Date().toISOString().split('T')[0];
+
+      // Top bar yangilash
+      document.getElementById('topCoins').innerText = state.coins;
+      document.getElementById('topPrayerPoints').innerText = state.prayerPoints;
+      
+      let qazoLeft = TOTAL_QAZO - state.qazoDone;
+      if(qazoLeft < 0) qazoLeft = 0;
+      document.getElementById('topQazoLeft').innerText = qazoLeft;
+      document.getElementById('qazoBadgeLeft').innerText = qazoLeft;
+
+      let quranLeft = TOTAL_QURAN - state.quranDone;
+      if(quranLeft < 0) quranLeft = 0;
+      document.getElementById('topQuranLeft').innerText = quranLeft;
+      document.getElementById('quranBadgeLeft').innerText = quranLeft;
+
+      // TASKS SECTION UI
+      document.getElementById('tasksCoinBadge').innerText = state.coins;
+      document.getElementById('taskCoins').innerText = state.coins;
+      
+      const totalTasks = state.tasks.length;
+      const doneTasks = state.tasks.filter(t => t.done).length;
+      const leftTasks = totalTasks - doneTasks;
+      const taskPercent = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+      document.getElementById('taskTotal').innerText = totalTasks;
+      document.getElementById('taskDone').innerText = doneTasks;
+      document.getElementById('taskLeft').innerText = leftTasks;
+      document.getElementById('taskProgressText').innerText = taskPercent + '%';
+      document.getElementById('taskProgressBar').style.width = taskPercent + '%';
+
+      renderTasks();
+
+      // PRAYERS UI
+      let todayPrayerCount = 0;
+      if (state.prayersLog[today]) {
+        todayPrayerCount = state.prayersLog[today].filter(p => p).length;
+      }
+      document.getElementById('prayerTodayCount').innerText = todayPrayerCount;
+      document.getElementById('prayerTodayPoints').innerText = todayPrayerCount * 10;
+      document.getElementById('prayerBadgePoints').innerText = state.prayerPoints;
+      document.getElementById('prayerTotalPoints').innerText = state.prayerPoints;
+      document.getElementById('prayerTotalCount').innerText = Math.round(state.prayerPoints / 10);
+      
+      let prayerPercent = Math.round((todayPrayerCount / 5) * 100);
+      document.getElementById('prayerProgressText').innerText = prayerPercent + '%';
+      document.getElementById('prayerProgressBar').style.width = prayerPercent + '%';
+
+      renderPrayerLogs();
+
+      // QAZO UI
+      document.getElementById('qazoDone').innerText = state.qazoDone;
+      document.getElementById('qazoLeftText').innerText = qazoLeft;
+      let qazoPercent = Math.round((state.qazoDone / TOTAL_QAZO) * 100);
+      if(qazoPercent > 100) qazoPercent = 100;
+      document.getElementById('qazoPercentText').innerText = qazoPercent + '%';
+      document.getElementById('qazoProgressBar').style.width = qazoPercent + '%';
+      
+      renderQazoLogs();
+
+      // QURAN UI
+      document.getElementById('quranDone').innerText = state.quranDone;
+      document.getElementById('quranLeftText').innerText = quranLeft;
+      let quranPercent = Math.round((state.quranDone / TOTAL_QURAN) * 100);
+      if(quranPercent > 100) quranPercent = 100;
+      document.getElementById('quranPercentText').innerText = quranPercent + '%';
+      document.getElementById('quranProgressBar').style.width = quranPercent + '%';
+
+      renderQuranLogs();
+    }
+
+    // --- TASK SCRIPT ---
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      if (!input.value.trim()) return;
+      
+      state.tasks.push({
+        id: Date.now(),
+        text: input.value.trim(),
+        done: false
+      });
+      input.value = '';
+      saveState();
+    }
+
+    function toggleTask(id) {
+      state.tasks = state.tasks.map(t => {
+        if (t.id === id) {
+          t.done = !t.done;
+          state.coins += t.done ? 10 : -10;
+          if(state.coins < 0) state.coins = 0;
+        }
+        return t;
+      });
+      saveState();
+    }
+
+    function deleteTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if(task && task.done) {
+        state.coins -= 10;
+        if(state.coins < 0) state.coins = 0;
+      }
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState();
+    }
+
+    function renderTasks() {
+      const listDiv = document.getElementById('taskList');
+      if (state.tasks.length === 0) {
+        listDiv.innerHTML = '<div class="empty">Hozircha vazifalar yo‘q. Yangi vazifa qo‘shing!</div>';
+        return;
+      }
+
+      listDiv.innerHTML = state.tasks.map(t => `
+        <div class="task-item ${t.done ? 'done' : ''}">
+          <div class="task-left" onclick="toggleTask(${t.id})" style="cursor:pointer;">
+            <div class="task-check"></div>
+            <div>
+              <div class="task-title">${t.text}</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="mini-btn ${t.done ? 'undo' : 'done'}" onclick="toggleTask(${t.id})">
+              ${t.done ? 'Qaytarish' : 'Bajarildi'}
+            </button>
+            <button class="mini-btn delete" onclick="deleteTask(${t.id})">O‘chirish</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- PRAYER SCRIPT ---
+    function savePrayer() {
+      const today = new Date().toISOString().split('T')[0];
+      const checkBoxes = ['prayerBomdod', 'prayerPeshin', 'prayerAsr', 'prayerShom', 'prayerXufton'];
+      
+      const currentStatus = checkBoxes.map(id => document.getElementById(id).checked);
+      
+      // Oldingi ballarni hisobdan chiqarib tashlash (agar eski log mavjud bo'lsa)
+      let oldPoints = 0;
+      if (state.prayersLog[today]) {
+        oldPoints = state.prayersLog[today].filter(p => p).length * 10;
+      }
+
+      state.prayersLog[today] = currentStatus;
+      
+      // Yangi ballarni qo'shish
+      let newPoints = currentStatus.filter(p => p).length * 10;
+      state.prayerPoints = state.prayerPoints - oldPoints + newPoints;
+      if(state.prayerPoints < 0) state.prayerPoints = 0;
+
+      saveState();
+      alert("Bugungi namoz holati saqlandi!");
+    }
+
+    function renderPrayerLogs() {
+      const listDiv = document.getElementById('prayerLogList');
+      const keys = Object.keys(state.prayersLog).sort().reverse();
+
+      if(keys.length === 0) {
+        listDiv.innerHTML = '<div class="empty">Namozlar tarixi hozircha bo‘sh.</div>';
+        return;
+      }
+
+      listDiv.innerHTML = '<h3 style="color:var(--primary); margin: 10px 0;">Tarixiy yozuvlar:</h3>' + keys.map(date => {
+        const count = state.prayersLog[date].filter(p => p).length;
+        return `
+          <div class="log-item">
+            <div class="log-left">
+              <span>📅</span>
+              <div>
+                <div style="font-weight:900;">Sana: ${date}</div>
+                <div class="log-meta">O‘qilgan namozlar vaqti: ${count}/5 mahal (+${count*10} ball)</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- QAZO SCRIPT ---
+    function addQazo() {
+      const input = document.getElementById('qazoInput');
+      const val = parseInt(input.value);
+      if(!val || val <= 0) return;
+
+      state.qazoDone += val;
+      state.qazoLogs.push({
+        id: Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        count: val
+      });
+      input.value = '';
+      saveState();
+    }
+
+    function deleteQazoLog(id, count) {
+      state.qazoDone -= count;
+      if(state.qazoDone < 0) state.qazoDone = 0;
+      state.qazoLogs = state.qazoLogs.filter(l => l.id !== id);
+      saveState();
+    }
+
+    function renderQazoLogs() {
+      const listDiv = document.getElementById('qazoList');
+      if(state.qazoLogs.length === 0) {
+        listDiv.innerHTML = '<div class="empty">Qazo namozlar qo‘shilmagan.</div>';
+        return;
+      }
+
+      listDiv.innerHTML = [...state.qazoLogs].reverse().map(l => `
+        <div class="log-item">
+          <div class="log-left">
+            <span>📿</span>
+            <div>
+              <div style="font-weight:900;">+ ${l.count} vaqt qazo o‘qildi</div>
+              <div class="log-meta">Sana: ${l.date}</div>
+            </div>
+          </div>
+          <button class="mini-btn delete" onclick="deleteQazoLog(${l.id}, ${l.count})">O‘chirish</button>
+        </div>
+      `).join('');
+    }
+
+    // --- QURAN SCRIPT ---
+    function addQuran() {
+      const input = document.getElementById('quranInput');
+      const val = parseInt(input.value);
+      if(!val || val <= 0) return;
+
+      state.quranDone += val;
+      state.quranLogs.push({
+        id: Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        count: val
+      });
+      input.value = '';
+      saveState();
+    }
+
+    function deleteQuranLog(id, count) {
+      state.quranDone -= count;
+      if(state.quranDone < 0) state.quranDone = 0;
+      state.quranLogs = state.quranLogs.filter(l => l.id !== id);
+      saveState();
+    }
+
+    function renderQuranLogs() {
+      const listDiv = document.getElementById('quranList');
+      if(state.quranLogs.length === 0) {
+        listDiv.innerHTML = '<div class="empty">Hali yodlangan oyatlar kiritilmadi.</div>';
+        return;
+      }
+
+      listDiv.innerHTML = [...state.quranLogs].reverse().map(l => `
+        <div class="log-item">
+          <div class="log-left">
+            <span>📖</span>
+            <div>
+              <div style="font-weight:900;">+ ${l.count} ta oyat yodlandi</div>
+              <div class="log-meta">Sana: ${l.date}</div>
+            </div>
+          </div>
+          <button class="mini-btn delete" onclick="deleteQuranLog(${l.id}, ${l.count})">O‘chirish</button>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
